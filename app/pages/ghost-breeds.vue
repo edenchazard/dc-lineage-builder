@@ -9,7 +9,7 @@
         the lineage tile and fill in the settings.
       </p>
       <p>
-        Ghost breeds will be added under the "Standard" and "Regular" tags and
+        Ghost breeds will be added under "Regular" tag and
         will only be active for the <strong>duration of the session</strong>. As
         soon as you exit the page they will be automatically deleted! The whole
         process takes place client-side, they are
