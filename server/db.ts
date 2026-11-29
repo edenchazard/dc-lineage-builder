@@ -29,7 +29,6 @@ const config =
 export const pool = mysql.createPool({
   ...config,
   connectionLimit: 20,
-  multipleStatements: true,
 });
 
 /** Runs `fn` in a transaction, committing on success or rolling back on error. */

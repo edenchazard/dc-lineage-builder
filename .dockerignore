@@ -5,7 +5,7 @@ dist
 .output
 node_modules
 **/__tests__
-tests
+test
 
 .env
 .env.*
