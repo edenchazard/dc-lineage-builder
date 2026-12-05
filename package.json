@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@koa/router": "^13.1.0",
-    "floating-vue": "^5.2.2",
+    "floating-vue": "^5.4.0",
     "koa": "^3.3.0",
     "koa-bodyparser": "^4.4.1",
     "koa-mount": "^4.2.0",
