@@ -24,7 +24,7 @@ services:
       - internal
 
   db:
-    image: mariadb:10
+    image: mariadb:13.1
     tty: true
     volumes:
       - dbdata:/var/lib/mysql
@@ -55,14 +55,14 @@ services:
       - testing
 
   testdb:
-    image: mariadb:10
+    image: mariadb:13.1
     tty: true
     env_file:
       - .env.testing
     networks:
       - testing
     healthcheck:
-      test: mysqladmin ping -h 127.0.0.1 -u $$MYSQL_USER --password=$$MYSQL_PASSWORD
+      test: mariadb-admin ping -h 127.0.0.1 -u $$MYSQL_USER --password=$$MYSQL_PASSWORD
       start_period: 10s
       interval: 5s
       timeout: 5s
