@@ -418,6 +418,12 @@ function handleClick(e: Event) {
   outline-offset: 2px;
 }
 
+.dragon-breed-picker-button :deep(.selected) {
+  background: var(--ui-builder-tile-selected-bg);
+  outline: var(--ui-builder-tile-selected-outline);
+  outline-offset: 2px;
+}
+
 .label-warning {
   position: absolute;
   color: var(--ui-builder-tile-label-warning);

@@ -38,6 +38,7 @@ export default defineConfig({
         test: {
           name: 'e2e',
           include: ['test/e2e/**/*.{test,spec}.ts'],
+          exclude: ['test/e2e/browser/**/*'],
           environment: 'node',
         },
       },

@@ -68,7 +68,7 @@ Tests live in `test/`, split by the environment they run in (matching Nuxt's tes
 - `test/unit/` — plain Node tests for shared logic, no Nuxt runtime or external services
 - `test/integration/` — plain Node tests for server services and MySQL
 - `test/nuxt/` — components/composables/plugins using the Nuxt runtime (`@nuxt/test-utils`)
-- `test/e2e/` — end-to-end tests against a running app (reserved; currently empty)
+- `test/e2e/` — API e2e tests with Vitest and browser e2e tests with Playwright
 
 Vitest projects in `vitest.config.ts` give each directory the right environment. A test file must match exactly one project: don't mix `@nuxt/test-utils/runtime` and `@nuxt/test-utils/e2e` helpers in the same file.
 
@@ -85,6 +85,16 @@ docker compose exec testapp sh -c "npm run test:unit"
 docker compose exec testapp sh -c "npm run test:integration"
 docker compose exec testapp sh -c "npm run test:nuxt"
 docker compose exec testapp sh -c "npm run test:e2e"
+```
+
+The Playwright browser tests run in desktop Chromium, Firefox, and WebKit, plus
+emulated Pixel 5 (mobile Chromium) and iPhone 13 (mobile WebKit) projects. They
+use the real lineage API and configured `testdb` (persistence is not mocked).
+Run them in `testapp` so they use `.env.testing`:
+
+```sh
+docker compose exec testapp npx playwright install --with-deps chromium firefox webkit
+docker compose exec testapp npm run test:e2e:browser
 ```
 
 `.env.testing` remains the source of test configuration (it also configures the `testdb` container). Inside Docker Compose those values are already present as environment variables, so Nuxt runtime tests pick them up without a separate `.env.test`.
