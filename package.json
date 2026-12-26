@@ -24,7 +24,7 @@
     "update-breeds": "tsx ./app/backend/commands/updateBreeds.ts"
   },
   "dependencies": {
-    "@koa/router": "^15.7.1",
+    "@koa/router": "^16.0.0",
     "floating-vue": "^5.2.2",
     "koa": "^3.3.0",
     "koa-bodyparser": "^4.4.1",
